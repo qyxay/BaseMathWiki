@@ -53,9 +53,13 @@ markdown_extensions:
       generic: true
 
 extra_javascript:
-  # 顺序不能乱！先加载本地配置，再加载mathjax
-  - javascripts/mathjax.js
-  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+  # 顺序不能乱：核心 -> 自动渲染扩展 -> 本地配置
+  - https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js
+  - https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js
+  - javascripts/katex.js
+
+extra_css:
+  - https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css
 
 plugins:
   - search
