@@ -3,7 +3,6 @@ site_url: https://qyxay.github.io/BaseMathWiki/
 
 nav:
   - 首页: index.md
-  - 写法规范: 规范.md
   - BaseMath:
     - 符号: BaseMath/符号.md
 
