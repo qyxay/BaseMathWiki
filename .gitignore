@@ -10,3 +10,5 @@ __pycache__/
 *.user
 *.sln.docstates
 slnx.sqlite
+
+command.txt
