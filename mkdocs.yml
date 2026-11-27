@@ -1,5 +1,12 @@
 site_name: BaseMathWiki
 site_url: https://qyxay.github.io/BaseMathWiki/
+
+nav:
+  - 首页: index.md
+  - 写法规范: 规范.md
+  - BaseMath:
+    - 符号: BaseMath/符号.md
+
 theme:
   name: material
   language: zh
@@ -41,12 +48,14 @@ markdown_extensions:
   - footnotes
   - toc:
       permalink: true
+  # ✅ 新增这一行，公式核心扩展
+  - pymdownx.arithmatex:
+      generic: true
 
 extra_javascript:
+  # 顺序不能乱！先加载本地配置，再加载mathjax
+  - javascripts/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
-extra:
-  math:
-    inline: true
 
 plugins:
   - search
