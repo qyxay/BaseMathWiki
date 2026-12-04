@@ -1,0 +1,14 @@
+{
+  "$schema": "https://raw.githubusercontent.com/DavidAnson/markdownlint/v0.42.2/schema/markdownlint-config-schema.json",
+  "MD022": {
+    "lines_above": 1,
+    "lines_below": 1
+  },
+  "MD033": {
+    "allowed_elements": ["br"]
+  },
+  "MD024": {
+    "siblings_only": true
+  },
+  "MD013": false
+}
