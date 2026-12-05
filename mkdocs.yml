@@ -3,8 +3,7 @@ site_url: https://qyxay.github.io/BaseMathWiki/
 
 nav:
   - 首页: index.md
-  - BaseMath:
-    - 符号: BaseMath/符号.md
+  - 基础符号: 基础符号/基础符号.md
 
 theme:
   name: material
