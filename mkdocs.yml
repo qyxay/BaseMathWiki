@@ -3,7 +3,7 @@ site_url: https://qyxay.github.io/BaseMathWiki/
 
 nav:
   - 首页: index.md
-  - 基础符号: 基础符号/基础符号.md
+  - 语言基础: 语言基础/语言基础.md
 
 theme:
   name: material
