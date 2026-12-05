@@ -33,6 +33,7 @@ theme:
     logo: material/book-open-page-variant
 
 markdown_extensions:
+  - attr_list
   - admonition
   - pymdownx.details
   - pymdownx.superfences
@@ -46,12 +47,10 @@ markdown_extensions:
   - footnotes
   - toc:
       permalink: true
-  # ✅ 新增这一行，公式核心扩展
   - pymdownx.arithmatex:
       generic: true
 
 extra_javascript:
-  # 顺序不能乱：核心 -> 自动渲染扩展 -> 本地配置
   - https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js
   - https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js
   - javascripts/katex.js
