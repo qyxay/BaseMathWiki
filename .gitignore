@@ -1,15 +1,7 @@
-# MkDocs 编译产物
 site/
-.venv/
-__pycache__/
-*.pyc
-
-# VS / Visual Studio 工作区缓存（就是你现在这些 .vs 文件）
 .vs/
-*.suo
-*.user
-*.sln.docstates
-slnx.sqlite
 
 command.txt
 规范.md
+docs/BaseMath/符号.md
+docs/BaseMath
