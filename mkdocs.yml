@@ -1,5 +1,8 @@
 site_name: BaseMathWiki
 site_url: https://qyxay.github.io/BaseMathWiki/
+repo_url: https://github.com/qyxay/BaseMathWiki
+repo_name: qyxay/BaseMathWiki
+copyright: Copyright © 2026 BaseMathWiki
 
 nav:
   - 首页: index.md
@@ -62,6 +65,8 @@ extra_javascript:
   - https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js
   - javascripts/katex.js
   - javascripts/anchor-flash.js
+  - javascripts/toggle-sidebar.js
+  - javascripts/palette-icons.js
 
 extra_css:
   - https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css

@@ -25,48 +25,23 @@
 }
 
 /* ---------------- 2. 页头与导航条 ---------------- */
+/* 页头高度、下边框、标签栏字号间距等一律沿用 Material 默认值
+   （实测与 OI Wiki 一致：页头 48px 无下边框，标签栏 14px、
+   opacity .7、margin-top 16px）。下面只补 OI Wiki 独有的两点。 */
 
-.md-header {
-  box-shadow: none;
-  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+/* 站点名不用粗体，与 OI Wiki 的轻量观感一致 */
+.md-header__title,
+.md-header__title .md-header__topic,
+.md-header__title .md-header__topic:first-child {
+  font-weight: 400;
 }
 
-/* 站点标题不要加粗，保持 OI Wiki 的轻量观感 */
-.md-header__topic:first-child {
-  font-weight: 400 !important;
-}
-
-.md-tabs {
-  border-bottom: 1px solid var(--md-default-fg-color--lightest);
-}
-
-.md-tabs__link {
-  font-size: 0.7rem;
-  margin-top: 0.55rem;
-  opacity: 0.85;
-}
-
-.md-tabs__link--active,
-.md-tabs__link:hover {
-  opacity: 1;
+/* 仓库入口只留 GitHub 图标 + 仓库名，不显示 star / fork 计数 */
+.md-source__facts {
+  display: none;
 }
 
 /* ---------------- 3. 侧边栏 ---------------- */
-
-.md-nav {
-  font-size: 0.72rem;
-}
-
-.md-nav__link {
-  margin: 0.55em 0;
-  line-height: 1.5;
-}
-
-.md-nav--primary .md-nav__title,
-.md-nav--secondary .md-nav__title {
-  font-weight: 600;
-  letter-spacing: 0;
-}
 
 .md-nav__link--active,
 .md-nav__item--active > .md-nav__link {
@@ -74,40 +49,6 @@
 }
 
 /* ---------------- 4. 正文排版 ---------------- */
-
-.md-typeset {
-  line-height: 1.9;
-}
-
-.md-typeset p {
-  margin: 1.1em 0;
-}
-
-.md-typeset h1,
-.md-typeset h2 {
-  font-weight: 300;
-  letter-spacing: 0;
-}
-
-.md-typeset h1 {
-  font-size: 2rem;
-  margin: 0 0 1.2em;
-}
-
-.md-typeset h2 {
-  font-size: 1.5rem;
-  margin: 1.7em 0 0.8em;
-}
-
-.md-typeset h3 {
-  font-size: 1.2rem;
-  font-weight: 400;
-}
-
-.md-typeset h4 {
-  font-size: 1rem;
-  font-weight: 500;
-}
 
 /* 标题右侧的 ¶ 锚点，OI Wiki 里做了轻微上移 */
 .headerlink {
@@ -177,4 +118,35 @@
 
 [data-md-color-scheme="slate"] .md-typeset img[src$=".svg"] {
   border: 4px solid #fff;
+}
+
+/* ---------------- 9. 侧栏开关 ---------------- */
+/* 以下两条与 OI Wiki 插件注入的样式逐字一致，只改了注释：
+   .md-icon 自带 1.2rem 方框和 fill:currentColor，无需再写宽高 */
+
+.mkdocs-toggle-sidebar-button {
+  cursor: pointer;
+  margin-right: 5px;
+  margin-left: 1rem;
+}
+
+/* 窄屏用抽屉，不需要这个按钮 */
+@media screen and (max-width: 60em) {
+  .mkdocs-toggle-sidebar-button {
+    display: none;
+  }
+}
+
+/* 导航栏要 ≥76.1875em 才常驻，低于这个宽度收起会连带抽屉失效 */
+@media screen and (min-width: 76.1875em) {
+  html.nav-hidden .md-sidebar--primary {
+    display: none;
+  }
+}
+
+/* 目录栏在 ≥60em 时常驻 */
+@media screen and (min-width: 60em) {
+  html.toc-hidden .md-sidebar--secondary {
+    display: none;
+  }
 }
