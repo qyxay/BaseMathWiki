@@ -24,6 +24,8 @@
     flashDuration: 1600, // ms，与 CSS 变量 --anchor-flash-duration 对齐
     centerTolerance: 40, // px，偏差小于该值不滚动，避免二次跳动
     loadDelay: 50, // ms，等浏览器原生定位完成后再校正
+    reflowDelay: 400, // ms，公式渲染让版面抖动后再补一次位置校正
+    loadTimeout: 5000, // ms，资源卡住时的兜底时间
     navDebounce: 60, // ms，hashchange + popstate 去抖
     restoreMarginDelay: 600 // ms，居中滚动结束后还原 scroll-margin
   };
@@ -254,20 +256,49 @@
     }, CONFIG.navDebounce);
   }
 
+  // 等整页资源（含 KaTeX 的 CDN 字体）都就绪再回调；
+// 否则动画会在内容还没画出来时就播完，用户根本看不到。
+  function onceLoaded(callback) {
+    let fired = false;
+
+    function run() {
+      if (fired) return;
+      fired = true;
+
+      const fonts = document.fonts && document.fonts.ready;
+      if (fonts) fonts.then(callback, callback);
+      else callback();
+    }
+
+    if (document.readyState === "complete") run();
+    else window.addEventListener("load", run, { once: true });
+
+    window.setTimeout(run, CONFIG.loadTimeout); // 兜底：某些资源卡住时也别一直不闪
+  }
+
   // 页面加载：跨页带锚点进来
   function onPageLoad() {
     if (isReload()) return; // 刷新时 hash 还在，但不该再高亮一次
 
     const id = currentAnchorId();
-    const el = id ? document.getElementById(id) : null;
-    if (!el) return;
+    if (!id) return;
 
     // 跨页来的：按“返回”应该回到上一页
     showBackButton(null);
 
-    window.setTimeout(function () {
-      focusAnchor(el, false); // 瞬间校正，避免“跳一次再滑一次”
-    }, CONFIG.loadDelay);
+    onceLoaded(function () {
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      window.setTimeout(function () {
+        focusAnchor(el, false); // 瞬间校正，避免“跳一次再滑一次”
+
+        // 公式渲染可能让版面再抖一次，稍后补一次位置校正（偏差小则不动）
+        window.setTimeout(function () {
+          centerOn(el, false);
+        }, CONFIG.reflowDelay);
+      }, CONFIG.loadDelay);
+    });
   }
 
   // Material 有 document$ 钩子（instant navigation 也能收到），否则退回 load

@@ -22,17 +22,20 @@ theme:
     - toc.follow
   palette:
     - scheme: default
-      primary: teal
-      accent: teal
+      primary: white
+      accent: red
       toggle:
         icon: material/brightness-7
         name: 切换暗色模式
     - scheme: slate
-      primary: teal
+      primary: black
       accent: teal
       toggle:
         icon: material/brightness-4
         name: 切换亮色模式
+  font:
+    text: Fira Sans
+    code: Fira Mono
   icon:
     logo: material/book-open-page-variant
 
@@ -63,6 +66,7 @@ extra_javascript:
 extra_css:
   - https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css
   - css/highlight-target.css
+  - css/oiwiki.css
 
 plugins:
   - search
