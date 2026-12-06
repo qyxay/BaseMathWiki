@@ -61,15 +61,15 @@ markdown_extensions:
       generic: true
 
 extra_javascript:
-  - https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js
-  - https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js
+  - vendor/katex/katex.min.js
+  - vendor/katex/auto-render.min.js
   - javascripts/katex.js
   - javascripts/anchor-flash.js
   - javascripts/toggle-sidebar.js
   - javascripts/palette-icons.js
 
 extra_css:
-  - https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css
+  - vendor/katex/katex.min.css
   - css/highlight-target.css
   - css/oiwiki.css
 
