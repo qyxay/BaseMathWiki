@@ -1,0 +1,112 @@
+/* ============================================================
+   锚点跳转增强：居中 + 只高亮被跳转到的那几个字
+   ------------------------------------------------------------
+   约定写法（锚点必须包裹真实文字，否则没有可高亮的范围）：
+     组成<span id="模型">模型</span>，……
+   跳转链接：
+     [模型](语言基础/语言基础.md#模型)
+
+   注意：高亮动画只挂在 .anchor-flash 上（由 javascripts/anchor-flash.js
+   动态添加），不要同时写在 :target 上，否则元素常驻同名 animation，
+   class 增删不改变计算值，动画不会重播——表现就是“再点没反应”。
+   ============================================================ */
+
+/* ---------------- 可调参数 ---------------- */
+
+:root {
+  /* 与 anchor-flash.js 的 CONFIG.flashDuration 保持一致 */
+  --anchor-flash-duration: 1.6s;
+  --anchor-flash-strong: rgba(0, 137, 123, 0.32);
+  --anchor-flash-soft: rgba(0, 137, 123, 0.16);
+}
+
+/* ---------------- 1. 无 JS 兜底：原生跳转落在接近屏幕中间 ---------------- */
+
+:target {
+  scroll-margin-top: calc(50vh - 1.5rem);
+}
+
+/* ---------------- 2. 高亮：只挂在 class 上，保证可反复重播 ---------------- */
+
+.anchor-flash {
+  background-color: var(--anchor-flash-soft);
+  border-radius: 3px;
+  /* 跨行时每行都保留圆角与背景 */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: anchor-flash-highlight var(--anchor-flash-duration) ease-out forwards;
+}
+
+@keyframes anchor-flash-highlight {
+  0% {
+    background-color: var(--anchor-flash-strong);
+  }
+  60% {
+    background-color: var(--anchor-flash-soft);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* ---------------- 3. 标题锚点：宽度收到文字，别整行铺满 ---------------- */
+
+h1.anchor-flash,
+h2.anchor-flash,
+h3.anchor-flash,
+h4.anchor-flash,
+h5.anchor-flash,
+h6.anchor-flash {
+  width: fit-content;
+  max-width: 100%;
+  padding-right: 0.2em;
+}
+
+/* ---------------- 4. 右侧“返回”按钮 ---------------- */
+
+.anchor-back {
+  position: fixed;
+  right: 0.8rem;
+  bottom: 4.5rem; /* 让开右下角自带的“回到顶部”按钮 */
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem 0.7rem;
+  border: none;
+  border-radius: 1rem;
+  background-color: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  /* 默认隐藏，跳转后由 JS 加 .is-visible 浮出 */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.4rem);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.anchor-back.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.anchor-back:hover {
+  filter: brightness(1.08);
+}
+
+.anchor-back:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.anchor-back:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+}
+
+.anchor-back__icon {
+  font-size: 0.85rem;
+}

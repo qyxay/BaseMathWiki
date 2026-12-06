@@ -4,7 +4,7 @@ site_url: https://qyxay.github.io/BaseMathWiki/
 nav:
   - 首页: index.md
   - 语言基础: 语言基础/语言基础.md
-  - ZF公理
+  - ZF公理:
     - 空集公理: ZF公理/空集公理.md
     # - 外延公理: ZF公理/外延公理.md
 
@@ -19,6 +19,7 @@ theme:
     - navigation.top
     - search.suggest
     - search.highlight
+    - toc.follow
   palette:
     - scheme: default
       primary: teal
@@ -57,9 +58,11 @@ extra_javascript:
   - https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js
   - https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js
   - javascripts/katex.js
+  - javascripts/anchor-flash.js
 
 extra_css:
   - https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css
+  - css/highlight-target.css
 
 plugins:
   - search
