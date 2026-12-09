@@ -14,8 +14,8 @@
   --md-primary-fg-color: #ffffff;
   --md-primary-fg-color--light: #ffffff;
   --md-primary-fg-color--dark: #ffffff;
-  --md-accent-fg-color: #ef5350;
-  --md-typeset-a-color: #5c7cfa;
+  --md-accent-fg-color: #ff1947;
+  --md-typeset-a-color: #4051b5;
 }
 
 [data-md-color-scheme="slate"] {
@@ -150,3 +150,27 @@
     display: none;
   }
 }
+
+/* ---------------- 10. 鼠标点击后不留红字 ---------------- */
+/* Material 把 :focus 和 :hover 写在同一条规则里（颜色 = 强调红 #ef5350），
+   于是鼠标点过的链接会一直停在「聚焦红」，直到点别的地方。
+   这里只拦「鼠标产生的聚焦」：:focus-visible（键盘 Tab）不受影响，
+   悬停红也照旧，只是点完松开后链接回到原本的颜色。 */
+
+.md-typeset a:focus:not(:focus-visible) {
+  color: var(--md-typeset-a-color);
+}
+
+.md-nav__link[href]:focus:not(:focus-visible),
+.md-nav__link[for]:focus:not(:focus-visible) {
+  color: var(--md-default-fg-color);
+}
+
+/* 目录里当前高亮的那一项本来就是蓝色，别被上一条压成黑色 */
+.md-nav__link[href].md-nav__link--active:focus:not(:focus-visible),
+.md-nav__item--active > .md-nav__link[href]:focus:not(:focus-visible) {
+  color: var(--md-typeset-a-color);
+}
+
+/* 目录的「当前蓝 / 已读灰」完全交给 Material 原生判定（--active / --passed），
+   不再自己算，因为跳转落点已经贴到页头下方，原生判定的基准线正是那里。 */

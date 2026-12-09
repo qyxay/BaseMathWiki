@@ -1,9 +1,9 @@
 /* ============================================================
-   锚点跳转增强（居中 / 高亮 / 可重复触发）
+   锚点跳转增强（贴顶 / 高亮 / 可重复触发）
    ------------------------------------------------------------
    行为约定
-     · 点击本页锚点     → 接管跳转，平滑居中 + 高亮
-     · 跨页带 #id 进来  → 瞬间居中 + 高亮
+     · 点击本页锚点     → 接管跳转，贴到页头下方 + 高亮
+     · 跨页带 #id 进来  → 瞬间贴顶 + 高亮
      · 前进 / 后退      → 只移动位置，不高亮；后退回到“点击时所在的位置”
      · 刷新（F5）       → 什么都不做，避免重复高亮
 
@@ -22,12 +22,12 @@
   const CONFIG = {
     flashClass: "anchor-flash",
     flashDuration: 1600, // ms，与 CSS 变量 --anchor-flash-duration 对齐
-    centerTolerance: 40, // px，偏差小于该值不滚动，避免二次跳动
+    topOffset: 68, // px，标题落点距视口顶部的距离（页头 48 + 20，同 OI Wiki）
+    alignTolerance: 2, // px，偏差小于该值不滚动，避免二次跳动
     loadDelay: 50, // ms，等浏览器原生定位完成后再校正
     reflowDelay: 400, // ms，公式渲染让版面抖动后再补一次位置校正
     loadTimeout: 5000, // ms，资源卡住时的兜底时间
     navDebounce: 60, // ms，hashchange + popstate 去抖
-    restoreMarginDelay: 600 // ms，居中滚动结束后还原 scroll-margin
   };
 
   /* ---------------- 通用工具 ---------------- */
@@ -81,28 +81,22 @@
     return url.pathname === location.pathname && url.search === location.search;
   }
 
-  /* ---------------- 滚动到视口中间 ---------------- */
+  /* ---------------- 滚动到页头下方 ---------------- */
 
-  function centerOn(el, smooth) {
+// 注意：这里不能读 :target 的 scroll-margin，因为点击是我们自己 pushState
+// 改的地址栏，pushState 不会让元素变成 :target，读出来永远是 0。
+  function alignTop(el, smooth) {
     if (!el) return;
 
-    // 已经在中间附近就不动，杜绝“跳一次再滑一次”的观感
-    const rect = el.getBoundingClientRect();
-    const goalTop = (window.innerHeight - rect.height) / 2;
-    if (Math.abs(rect.top - goalTop) < CONFIG.centerTolerance) return;
+    const delta = el.getBoundingClientRect().top - CONFIG.topOffset;
 
-    // 临时清掉 CSS 的 scroll-margin，否则居中会偏
-    const previousMargin = el.style.scrollMarginTop;
-    el.style.scrollMarginTop = "0px";
+    // 已经贴在目标位置就不动，杜绝“跳一次再滑一次”的观感
+    if (Math.abs(delta) < CONFIG.alignTolerance) return;
 
-    el.scrollIntoView({
-      behavior: smooth ? "smooth" : "auto",
-      block: "center"
+    window.scrollTo({
+      top: window.scrollY + delta,
+      behavior: smooth ? "smooth" : "auto"
     });
-
-    window.setTimeout(function () {
-      el.style.scrollMarginTop = previousMargin;
-    }, CONFIG.restoreMarginDelay);
   }
 
   /* ---------------- 高亮 ---------------- */
@@ -134,9 +128,9 @@
     );
   }
 
-  // 居中 + 高亮
+  // 贴顶 + 高亮
   function focusAnchor(el, smooth) {
-    centerOn(el, smooth);
+    alignTop(el, smooth);
     flash(el);
   }
 
@@ -251,7 +245,7 @@
       const el = id ? document.getElementById(id) : null;
       if (el) {
         showBackButton(window.scrollY);
-        centerOn(el, false); // 瞬间定位，不滚动动画也不高亮
+        alignTop(el, false); // 瞬间定位，不滚动动画也不高亮
       }
     }, CONFIG.navDebounce);
   }
@@ -295,7 +289,7 @@
 
         // 公式渲染可能让版面再抖一次，稍后补一次位置校正（偏差小则不动）
         window.setTimeout(function () {
-          centerOn(el, false);
+          alignTop(el, false);
         }, CONFIG.reflowDelay);
       }, CONFIG.loadDelay);
     });

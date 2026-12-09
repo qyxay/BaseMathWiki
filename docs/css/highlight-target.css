@@ -20,10 +20,13 @@
   --anchor-flash-soft: rgba(0, 137, 123, 0.16);
 }
 
-/* ---------------- 1. 无 JS 兜底：原生跳转落在接近屏幕中间 ---------------- */
+/* ---------------- 1. 跳转落点：贴到页头下方（与 OI Wiki 一致） ---------------- */
 
+/* 68px = 页头 48px + 20px 留白，和 oi-wiki.org 实测的落点完全相同。
+   写成 .md-typeset :target 是为了压住 Material 自带的 scroll-margin-top: 0。 */
+.md-typeset :target,
 :target {
-  scroll-margin-top: calc(50vh - 1.5rem);
+  scroll-margin-top: 68px;
 }
 
 /* ---------------- 2. 高亮：只挂在 class 上，保证可反复重播 ---------------- */
