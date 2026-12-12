@@ -1,0 +1,176 @@
+/* ============================================================
+   OI Wiki 风格主题（仿 https://oi-wiki.org）
+   ------------------------------------------------------------
+   参照物：oi-wiki.org 使用的 Material + Fira Sans 组合
+     · 浅色：白色页头 + 红色强调色 + 蓝紫链接
+     · 深色：页头 #2e303e，强调色 #00bda4，链接 #526cfe
+     · 标题字重 300，正文行高 1.9，表格撑满行宽
+   字体由 mkdocs.yml 的 theme.font 提供（Fira Sans / Fira Mono）。
+   ============================================================ */
+
+/* ---------------- 1. 配色 ---------------- */
+
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #ffffff;
+  --md-primary-fg-color--light: #ffffff;
+  --md-primary-fg-color--dark: #ffffff;
+  --md-accent-fg-color: #ff1947;
+  --md-typeset-a-color: #4051b5;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #2e303e;
+  --md-accent-fg-color: #00bda4;
+  --md-typeset-a-color: #526cfe;
+}
+
+/* ---------------- 2. 页头与导航条 ---------------- */
+/* 页头高度、下边框、标签栏字号间距等一律沿用 Material 默认值
+   （实测与 OI Wiki 一致：页头 48px 无下边框，标签栏 14px、
+   opacity .7、margin-top 16px）。下面只补 OI Wiki 独有的两点。 */
+
+/* 站点名不用粗体，与 OI Wiki 的轻量观感一致 */
+.md-header__title,
+.md-header__title .md-header__topic,
+.md-header__title .md-header__topic:first-child {
+  font-weight: 400;
+}
+
+/* 仓库入口只留 GitHub 图标 + 仓库名，不显示 star / fork 计数 */
+.md-source__facts {
+  display: none;
+}
+
+/* ---------------- 3. 侧边栏 ---------------- */
+
+.md-nav__link--active,
+.md-nav__item--active > .md-nav__link {
+  color: var(--md-typeset-a-color);
+}
+
+/* ---------------- 4. 正文排版 ---------------- */
+
+/* 标题右侧的 ¶ 锚点，OI Wiki 里做了轻微上移 */
+.headerlink {
+  transform: translateY(-2.5px);
+}
+
+/* ---------------- 5. 表格 ---------------- */
+
+.md-typeset__table {
+  display: block !important;
+}
+
+.md-typeset table:not(.highlighttable) {
+  display: table !important;
+}
+
+.md-typeset table:not([class]) th {
+  min-width: 0;
+}
+
+.md-typeset table {
+  font-size: 0.72rem;
+}
+
+/* ---------------- 6. 代码块与引用 ---------------- */
+
+.md-typeset pre > code,
+.md-typeset .highlight {
+  border-radius: 0.15rem;
+}
+
+.md-typeset code {
+  border-radius: 0.1rem;
+}
+
+.md-typeset .highlighttable .linenos {
+  border-radius: 0.15rem 0 0 0.15rem;
+}
+
+.md-typeset blockquote {
+  border-left: 0.2rem solid var(--md-default-fg-color--lighter);
+  color: var(--md-default-fg-color--light);
+  padding-left: 0.8rem;
+}
+
+/* ---------------- 7. 提示块 ---------------- */
+
+.md-typeset .admonition,
+.md-typeset details {
+  border-width: 1px;
+  border-radius: 0.1rem;
+  font-size: 0.72rem;
+  box-shadow: none;
+}
+
+.md-typeset .admonition-title,
+.md-typeset summary {
+  font-weight: 600;
+}
+
+/* ---------------- 8. 深色模式下的插图 ---------------- */
+
+[data-md-color-scheme="slate"] .md-typeset img {
+  background: #fff;
+  filter: brightness(0.9);
+}
+
+[data-md-color-scheme="slate"] .md-typeset img[src$=".svg"] {
+  border: 4px solid #fff;
+}
+
+/* ---------------- 9. 侧栏开关 ---------------- */
+/* 以下两条与 OI Wiki 插件注入的样式逐字一致，只改了注释：
+   .md-icon 自带 1.2rem 方框和 fill:currentColor，无需再写宽高 */
+
+.mkdocs-toggle-sidebar-button {
+  cursor: pointer;
+  margin-right: 5px;
+  margin-left: 1rem;
+}
+
+/* 窄屏用抽屉，不需要这个按钮 */
+@media screen and (max-width: 60em) {
+  .mkdocs-toggle-sidebar-button {
+    display: none;
+  }
+}
+
+/* 导航栏要 ≥76.1875em 才常驻，低于这个宽度收起会连带抽屉失效 */
+@media screen and (min-width: 76.1875em) {
+  html.nav-hidden .md-sidebar--primary {
+    display: none;
+  }
+}
+
+/* 目录栏在 ≥60em 时常驻 */
+@media screen and (min-width: 60em) {
+  html.toc-hidden .md-sidebar--secondary {
+    display: none;
+  }
+}
+
+/* ---------------- 10. 鼠标点击后不留红字 ---------------- */
+/* Material 把 :focus 和 :hover 写在同一条规则里（颜色 = 强调红 #ef5350），
+   于是鼠标点过的链接会一直停在「聚焦红」，直到点别的地方。
+   这里只拦「鼠标产生的聚焦」：:focus-visible（键盘 Tab）不受影响，
+   悬停红也照旧，只是点完松开后链接回到原本的颜色。 */
+
+.md-typeset a:focus:not(:focus-visible) {
+  color: var(--md-typeset-a-color);
+}
+
+.md-nav__link[href]:focus:not(:focus-visible),
+.md-nav__link[for]:focus:not(:focus-visible) {
+  color: var(--md-default-fg-color);
+}
+
+/* 目录里当前高亮的那一项本来就是蓝色，别被上一条压成黑色 */
+.md-nav__link[href].md-nav__link--active:focus:not(:focus-visible),
+.md-nav__item--active > .md-nav__link[href]:focus:not(:focus-visible) {
+  color: var(--md-typeset-a-color);
+}
+
+/* 目录的「当前蓝 / 已读灰」完全交给 Material 原生判定（--active / --passed），
+   不再自己算，因为跳转落点已经贴到页头下方，原生判定的基准线正是那里。 */
