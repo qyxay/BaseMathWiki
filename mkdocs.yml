@@ -6,7 +6,9 @@ copyright: Copyright © 2026 BaseMathWiki
 
 nav:
   - 首页: index.md
-  - 语言基础: 语言基础/语言基础.md
+  - 语言基础: 
+    - 定义: - 语言基础/定义.md
+    - 语言基础: 语言基础/语言基础.md
   - ZF公理:
     - 公理与定义: ZF公理/公理与定义.md
     - 空集公理: ZF公理/空集公理.md

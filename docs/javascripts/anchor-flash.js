@@ -21,7 +21,7 @@
 
   const CONFIG = {
     flashClass: "anchor-flash",
-    flashDuration: 1600, // ms，与 CSS 变量 --anchor-flash-duration 对齐
+    flashDuration: 2000, // ms，与 CSS 变量 --anchor-flash-duration 对齐
     topOffset: 68, // px，标题落点距视口顶部的距离（页头 48 + 20，同 OI Wiki）
     alignTolerance: 2, // px，偏差小于该值不滚动，避免二次跳动
     loadDelay: 50, // ms，等浏览器原生定位完成后再校正

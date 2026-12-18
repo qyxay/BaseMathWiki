@@ -15,7 +15,7 @@
 
 :root {
   /* 与 anchor-flash.js 的 CONFIG.flashDuration 保持一致 */
-  --anchor-flash-duration: 1.6s;
+  --anchor-flash-duration: 2s;
   --anchor-flash-strong: rgba(0, 137, 123, 0.32);
   --anchor-flash-soft: rgba(0, 137, 123, 0.16);
 }
